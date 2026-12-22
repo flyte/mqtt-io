@@ -2,6 +2,7 @@
 Utils for MQTT IO project.
 """
 import asyncio
+from itertools import count
 from typing import Any, Coroutine, List, Optional, cast
 
 
@@ -10,15 +11,23 @@ class PriorityCoro:
     An object for adding a coroutine to an asyncio.PriorityQueue.
     """
 
+    # Avoid publishing stale state when several tasks have the same priority.
+    _sequence = count()
+
     def __init__(self, coro: Coroutine[Any, Any, Any], priority: int):
         self.coro = coro
         self.priority = priority
+        self.sequence = next(self._sequence)
 
     def __lt__(self, other: Any) -> bool:
-        return cast(bool, self.priority < other.priority)
+        return cast(
+            bool, (self.priority, self.sequence) < (other.priority, other.sequence)
+        )
 
     def __eq__(self, other: Any) -> bool:
-        return cast(bool, self.priority == other.priority)
+        return cast(
+            bool, (self.priority, self.sequence) == (other.priority, other.sequence)
+        )
 
 
 def create_unawaited_task_threadsafe(
