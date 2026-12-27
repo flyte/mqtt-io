@@ -209,6 +209,8 @@ sensor_inputs:
 
   - PN532 NFC/RFID reader (`pn532`)
   - Serial port (`serial`)
+  - USB (`usb`)
+  - USB HID (`usb_hid`)
 
 ## Installation
 
