@@ -180,7 +180,7 @@ class MQTTClient(AbstractMQTTClient):
         if self._message_queue is None:
             _LOG.warning("Discarding MQTT message because queue is not initialised")
             return
-        our_msg = MQTTMessage(topic=msg.topic, payload=msg.payload)
+        our_msg = MQTTMessage(topic=msg.topic, payload=bytes(msg.payload))
         try:
             self._message_queue.put_nowait(our_msg)
         except QueueFull:
