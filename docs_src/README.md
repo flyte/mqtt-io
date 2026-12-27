@@ -18,7 +18,7 @@ Hardware support is provided by specific GPIO, Sensor and Stream modules. It's e
 
   - Beaglebone GPIO (`beaglebone`)
   - Linux Kernel 4.8+ libgpiod 1.x (`gpiod`)
-  - Linux Kernel 5.10+ libgpiod v2 (`gpiod2`), e.g. Raspberry Pi 5
+  - Linux Kernel 5.10+ libgpiod v2, e.g. Raspberry Pi 5 (`gpiod2`)
   - MCP23017 IO expander (`mcp23017`)
   - Orange Pi GPIO (`orangepi`)
   - PCF8574 IO expander (`pcf8574`)

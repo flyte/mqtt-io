@@ -1,5 +1,5 @@
 """
-Linux Kernel 5.10+ libgpiod (v2 Python bindings)
+Linux Kernel 5.10+ libgpiod v2, e.g. Raspberry Pi 5
 """
 import threading
 from datetime import timedelta

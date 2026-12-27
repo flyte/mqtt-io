@@ -1,5 +1,5 @@
 """
-Linux Kernel 4.8+ libgpiod
+Linux Kernel 4.8+ libgpiod 1.x
 """
 import threading
 from datetime import datetime, timedelta
