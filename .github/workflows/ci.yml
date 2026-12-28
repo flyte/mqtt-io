@@ -27,6 +27,8 @@ jobs:
         run: poetry run mypy --show-error-codes --strict --no-warn-unused-ignores mqtt_io
       - name: Test with behave
         run: poetry run behave --tags ~fixme mqtt_io/tests/features
+      - name: Test MQTT queue ordering
+        run: poetry run pytest mqtt_io/tests/test_priority_coro.py
       - name: Test stream reconnect
         run: poetry run pytest mqtt_io/tests/test_stream_reconnect.py
       - name: Test release validation

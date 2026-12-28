@@ -3,7 +3,7 @@ Utils for MQTT IO project.
 """
 import asyncio
 from itertools import count
-from typing import Any, Coroutine, List, Optional, cast
+from typing import Any, Coroutine, List, Optional
 
 
 class PriorityCoro:
@@ -20,14 +20,10 @@ class PriorityCoro:
         self.sequence = next(self._sequence)
 
     def __lt__(self, other: Any) -> bool:
-        return cast(
-            bool, (self.priority, self.sequence) < (other.priority, other.sequence)
-        )
+        return (self.priority, self.sequence) < (other.priority, other.sequence)
 
     def __eq__(self, other: Any) -> bool:
-        return cast(
-            bool, (self.priority, self.sequence) == (other.priority, other.sequence)
-        )
+        return (self.priority, self.sequence) == (other.priority, other.sequence)
 
 
 def create_unawaited_task_threadsafe(
