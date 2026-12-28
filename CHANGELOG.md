@@ -1,5 +1,9 @@
 Unreleased
 ==========
+- Add a `gpiod2` GPIO module for the official libgpiod v2 Python bindings
+  (`gpiod>=2`, Linux 5.10+). This makes GPIO work on the Raspberry Pi 5.
+- Pin the existing `gpiod` module to the legacy `gpiod<2` package it was
+  written for; fresh installs previously pulled 2.x and failed on RP 5 startup.
 - Treat a USB stream read timeout as an empty read, and raise any other USB
   error. The default read timeout is 1000 ms, long enough for one transfer.
 - Drain a stream as soon as a read returns data, instead of waiting another
