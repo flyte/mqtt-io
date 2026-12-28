@@ -20,7 +20,8 @@ Hardware support is provided by specific GPIO, Sensor and Stream modules. It's e
 
   - Beaglebone GPIO (`beaglebone`)
   - DockerPi 4 Channel Relay GPIO (`dockerpi`)
-  - Linux Kernel 4.8+ libgpiod (`gpiod`)
+  - Linux Kernel 4.8+ libgpiod 1.x (`gpiod`)
+  - Linux Kernel 5.10+ libgpiod v2, e.g. Raspberry Pi 5 (`gpiod2`)
   - GPIO Zero (`gpiozero`)
   - MCP23017 IO expander (`mcp23017`)
   - Orange Pi GPIO (`orangepi`)
