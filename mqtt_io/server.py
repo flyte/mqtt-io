@@ -135,7 +135,7 @@ def output_name_from_topic(topic: str, prefix: str, topic_type: str) -> str:
     """
     Parses an MQTT topic and returns the name of the output that the message relates to.
     """
-    match = re.match(f"^{prefix}/{topic_type}/(.+?)/.+$", topic)
+    match = re.match(f"^{re.escape(prefix)}/{topic_type}/(.+)/[^/]+$", topic)
     if match is None:
         raise ValueError("Topic %r does not adhere to expected structure" % topic)
     return match.group(1)

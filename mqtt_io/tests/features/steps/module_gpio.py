@@ -58,6 +58,16 @@ def step(context: Any, pin_name: str, io_dir: str) -> None:
         assert pin_dirs[pin_name] == PinDirection.OUTPUT
 
 
+@then("only the {pin_name} pin should have been switched {on_off}")  # type: ignore[no-redef]
+def step(context: Any, pin_name: str, on_off: str) -> None:
+    assert on_off in ("on", "off")
+    mqttio = context.data["mqttio"]
+    out_conf = mqttio.digital_output_configs[pin_name]
+    module = mqttio.gpio_modules[out_conf["module"]]
+    calls = [args for args, _ in module.set_pin.call_args_list]
+    assert calls == [(out_conf["pin"], on_off == "on")], f"set_pin calls: {calls}"
+
+
 @then("GPIO module {module_name} {should_shouldnt} have a {setup_func_name}() call for {pin_name}")  # type: ignore[no-redef]
 def step(
     context: Any,
