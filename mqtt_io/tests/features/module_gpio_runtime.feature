@@ -254,3 +254,40 @@ Feature: GPIO module runtime
             """
             payload: "ON"
             """
+
+    Scenario Outline: MQTT message to <topic> changes the digital output
+        Given a valid config
+        And the mqtt config section dict contains
+            """
+            topic_prefix: <prefix>
+            """
+        And the config has an entry in gpio_modules with
+            """
+            name: mock
+            module: mock
+            """
+        And the config has an entry in digital_outputs with
+            """
+            name: porch_light
+            module: mock
+            pin: 0
+            """
+        And the config has an entry in digital_outputs with
+            """
+            name: living/porch_light
+            module: mock
+            pin: 1
+            """
+        When we validate the main config
+        And we instantiate MqttIo
+        And we initialise GPIO modules
+        And we initialise digital outputs
+        And we receive an MQTT message on <topic> with payload <payload>
+        Then only the <output> pin should have been switched on
+
+        Examples:
+            | prefix   | topic                                      | payload | output             |
+            | home     | home/output/porch_light/set                | ON      | porch_light        |
+            | home     | home/output/living/porch_light/set         | ON      | living/porch_light |
+            | home     | home/output/living/porch_light/set_on_ms   | 60000   | living/porch_light |
+            | home (1) | home (1)/output/living/porch_light/set     | ON      | living/porch_light |

@@ -54,6 +54,18 @@ def step(context: Any, lock_unlock: str, pin_name: str) -> None:
         lock.release()
 
 
+@when("we receive an MQTT message on {topic} with payload {payload}")  # type: ignore[no-redef]
+def step(context: Any, topic: str, payload: str) -> None:
+    mqttio: MqttIo = context.data["mqttio"]
+
+    async def receive_msg() -> None:
+        await mqttio._handle_mqtt_msg(topic, payload.encode("utf8"))
+        # Let the tasks which set the outputs run
+        await asyncio.sleep(0.1)
+
+    mqttio.loop.run_until_complete(receive_msg())
+
+
 @when("we run async tasks")  # type: ignore[no-redef]
 @async_run_until_complete(loop="loop")
 async def step(context: Any):

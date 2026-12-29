@@ -8,6 +8,8 @@ Unreleased
   error. The default read timeout is 1000 ms, long enough for one transfer.
 - Drain a stream as soon as a read returns data, instead of waiting another
   ``read_interval`` before publishing the next chunk.
+- Fix messages being ignored for digital outputs and streams with a slash in
+  their name, like ``living/porch_light``.
 
 2.7.0 - 2026-10-17
 ==================
